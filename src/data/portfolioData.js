@@ -120,7 +120,7 @@ export const projects = [
   {
     title: 'Quanta-LeetCode',
     description:
-      'Personal LeetCode workspace with a 782-problem catalog, a Monaco-powered multi-language Code Lab, saved solutions, study notes, and a progress dashboard backed by an Express API and MySQL.',
+      'Personal LeetCode workspace with a 2,000+ problem catalogue, a Monaco-powered multi-language Code Lab, saved solutions, study notes, and a progress dashboard backed by an Express API and MySQL.',
     stack: ['JavaScript', 'Node.js', 'Express', 'MySQL', 'Monaco Editor'],
     live: 'https://quanta-leetcode.vercel.app',
     github: 'https://github.com/Rkshah123/Quanta-LeetCode',

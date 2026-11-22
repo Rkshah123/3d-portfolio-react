@@ -18,8 +18,6 @@ const categoryMeta = {
   'Programming & Core': { icon: FiCpu, label: 'Languages & core fundamentals' },
 }
 
-const ORBIT_DURATION_SECONDS = 22
-
 const groupedSkills = skills.reduce((acc, skill) => {
   acc[skill.category] = [...(acc[skill.category] || []), skill.name]
   return acc
@@ -39,7 +37,6 @@ function SkillsSection() {
       }
 
       const startAngle = `${(360 / ringSkills.length) * subIndex + offsetDeg}deg`
-      const delay = `${-(ORBIT_DURATION_SECONDS / ringSkills.length) * subIndex}s`
 
       return (
         <div
@@ -47,7 +44,6 @@ function SkillsSection() {
           className="orbit-ring"
           style={{
             '--start-angle': startAngle,
-            '--orbit-delay': delay,
           }}
         >
           <div className={`orbit-translator ${ringClass}`}>

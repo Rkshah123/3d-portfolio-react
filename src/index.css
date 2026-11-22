@@ -167,12 +167,15 @@ main {
 }
 
 .orbit-ring {
+  --orbit-duration: 26s;
   position: absolute;
   left: 50%;
   top: 50%;
   width: 0;
   height: 0;
   transform: rotate(var(--start-angle));
+  animation: orbit-spin var(--orbit-duration) linear infinite;
+  will-change: transform;
 }
 
 .orbit-translator {
@@ -234,6 +237,7 @@ main {
 .orbit-chip {
   display: inline-flex;
   transform: rotate(calc(-1 * var(--start-angle)));
+  animation: orbit-chip-counter var(--orbit-duration) linear infinite;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.26);
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07));
@@ -242,7 +246,7 @@ main {
   font-weight: 600;
   color: #fff;
   box-shadow: 0 0 16px rgba(127, 255, 212, 0.22);
-  transition: transform 220ms ease, box-shadow 220ms ease;
+  transition: scale 220ms ease, box-shadow 220ms ease;
 }
 
 .orbit-tooltip {
@@ -251,6 +255,7 @@ main {
   left: 50%;
   top: calc(100% + 0.55rem);
   transform: translateX(-50%) rotate(calc(-1 * var(--start-angle)));
+  animation: orbit-tooltip-counter var(--orbit-duration) linear infinite;
   white-space: nowrap;
   border-radius: 0.65rem;
   border: 1px solid rgba(127, 255, 212, 0.35);
@@ -267,13 +272,51 @@ main {
 
 .orbit-node:hover .orbit-chip,
 .orbit-node:focus-visible .orbit-chip {
-  transform: rotate(calc(-1 * var(--start-angle))) scale(1.12);
+  scale: 1.12;
   box-shadow: 0 0 32px rgba(127, 255, 212, 0.44), 0 0 12px rgba(96, 165, 250, 0.34);
 }
 
 .orbit-node:hover .orbit-tooltip,
 .orbit-node:focus-visible .orbit-tooltip {
   opacity: 1;
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(var(--start-angle));
+  }
+
+  to {
+    transform: rotate(calc(var(--start-angle) + 360deg));
+  }
+}
+
+@keyframes orbit-chip-counter {
+  from {
+    transform: rotate(calc(-1 * var(--start-angle)));
+  }
+
+  to {
+    transform: rotate(calc(-1 * var(--start-angle) - 360deg));
+  }
+}
+
+@keyframes orbit-tooltip-counter {
+  from {
+    transform: translateX(-50%) rotate(calc(-1 * var(--start-angle)));
+  }
+
+  to {
+    transform: translateX(-50%) rotate(calc(-1 * var(--start-angle) - 360deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .orbit-chip,
+  .orbit-tooltip {
+    animation: none;
+  }
 }
 
 @keyframes drift {
