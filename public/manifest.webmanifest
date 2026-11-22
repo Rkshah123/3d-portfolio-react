@@ -1,0 +1,23 @@
+{
+  "name": "Shaharukh Khan | Software Developer",
+  "short_name": "Zyro",
+  "description": "Portfolio of Shaharukh Khan — software developer building web, desktop, mobile, game, security, and machine-learning projects.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "/zyro.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/zyro.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

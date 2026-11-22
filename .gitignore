@@ -1,0 +1,49 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+.vercel
+
+# Mobile app code and build output (kept local, not part of this web repo)
+/android/
+/ios/
+/.freebuff/
+/assets/
+/scripts/
+
+# Mobile asset duplicate at the project root
+/Zyro.png
+
+# Stray root-level screenshots/images (site assets live in public/)
+/*.png
+
+# Never publish application binaries or installers
+*.apk
+*.aab
+*.exe
+*.msi
+*.dmg
+*.app
+*.ipa
+*.iso

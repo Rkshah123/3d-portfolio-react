@@ -1,0 +1,700 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: 'Manrope', sans-serif;
+  color: #f4f4f5;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(120, 119, 198, 0.16), transparent 42%),
+    radial-gradient(circle at 84% 8%, rgba(82, 170, 255, 0.12), transparent 36%),
+    radial-gradient(circle at 50% 120%, rgba(67, 207, 167, 0.12), transparent 42%),
+    #050505;
+  overflow-x: hidden;
+}
+
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+main section {
+  scroll-snap-align: start;
+  scroll-margin-top: 6.5rem;
+}
+
+main {
+  scroll-snap-type: y proximity;
+}
+
+::selection {
+  background: rgba(127, 255, 212, 0.25);
+  color: #fff;
+}
+
+.glass {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px);
+}
+
+.neon-border {
+  position: relative;
+}
+
+.neon-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, rgba(96, 165, 250, 0.7), rgba(127, 255, 212, 0.7));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.world-map {
+  background-image: url('/world-map.svg');
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(1) contrast(0.95) brightness(0.8);
+  opacity: 0.07;
+}
+
+.grid-glow {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #f4f4f5, #9ddcf9 45%, #93ffdc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ambient-lights::before,
+.ambient-lights::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.22;
+  animation: drift 12s ease-in-out infinite;
+}
+
+.ambient-lights::before {
+  left: 8%;
+  top: 25%;
+  height: 340px;
+  width: 340px;
+  background: rgba(96, 165, 250, 0.3);
+}
+
+.ambient-lights::after {
+  right: 10%;
+  top: 35%;
+  height: 300px;
+  width: 300px;
+  background: rgba(127, 255, 212, 0.24);
+  animation-delay: -4.5s;
+}
+
+.light-hover-lights::before,
+.light-hover-lights::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0;
+  animation: drift 12s ease-in-out infinite;
+  transition: opacity 280ms ease;
+}
+
+.light-hover-lights::before {
+  left: 8%;
+  top: 25%;
+  height: 340px;
+  width: 340px;
+}
+
+.light-hover-lights::after {
+  right: 10%;
+  top: 35%;
+  height: 300px;
+  width: 300px;
+  animation-delay: -4.5s;
+}
+
+.orbit-guide {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 9999px;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orbit-guide-outer {
+  width: calc(2 * clamp(5.4rem, 28vw, 7.2rem));
+  height: calc(2 * clamp(5.4rem, 28vw, 7.2rem));
+}
+
+.orbit-guide-inner {
+  display: none;
+}
+
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--start-angle));
+}
+
+.orbit-translator {
+  transform: translateX(clamp(5.4rem, 28vw, 7.2rem));
+}
+
+/* Desktop only: two clearly separated concentric rings so the skill list
+   stays readable instead of overcrowding a single circle.
+   Mobile shows the outer ring only, at a wider radius. */
+@media (min-width: 1024px) {
+  .orbit-guide-outer {
+    width: 23rem;
+    height: 23rem;
+  }
+
+  .orbit-guide-inner {
+    display: block;
+    width: 14rem;
+    height: 14rem;
+  }
+
+  .orbit-translator.ring-outer {
+    transform: translateX(11.5rem);
+  }
+
+  .orbit-translator.ring-inner {
+    transform: translateX(7rem);
+  }
+
+  .ring-outer .orbit-chip {
+    font-size: 0.8rem;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .ring-inner .orbit-chip {
+    font-size: 0.75rem;
+    padding: 0.38rem 0.65rem;
+  }
+}
+
+/* Absolutely positioned inside the transformed translator so the chip is
+   centred on its ring point instead of hanging off to the right. */
+.orbit-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  transform: translate(-50%, -50%);
+  text-decoration: none;
+}
+
+@media (max-width: 1023px) {
+  .orbit-chip {
+    padding: 0.42rem 0.7rem;
+    font-size: 0.76rem;
+  }
+}
+
+.orbit-chip {
+  display: inline-flex;
+  transform: rotate(calc(-1 * var(--start-angle)));
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.07));
+  padding: 0.56rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: 0 0 16px rgba(127, 255, 212, 0.22);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.orbit-tooltip {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 0.55rem);
+  transform: translateX(-50%) rotate(calc(-1 * var(--start-angle)));
+  white-space: nowrap;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(127, 255, 212, 0.35);
+  background: rgba(12, 12, 12, 0.84);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  color: #f3f4f6;
+  box-shadow: 0 0 24px rgba(127, 255, 212, 0.25);
+}
+
+.orbit-node:hover .orbit-chip,
+.orbit-node:focus-visible .orbit-chip {
+  transform: rotate(calc(-1 * var(--start-angle))) scale(1.12);
+  box-shadow: 0 0 32px rgba(127, 255, 212, 0.44), 0 0 12px rgba(96, 165, 250, 0.34);
+}
+
+.orbit-node:hover .orbit-tooltip,
+.orbit-node:focus-visible .orbit-tooltip {
+  opacity: 1;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(18px, -22px, 0);
+  }
+}
+
+@keyframes beige-flow-ltr {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes beige-flow-rtl {
+  from {
+    background-position: 100% 50%;
+  }
+
+  to {
+    background-position: 0% 50%;
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+html.light body {
+  color: #2f241b;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(210, 176, 128, 0.35), transparent 44%),
+    radial-gradient(circle at 84% 8%, rgba(173, 149, 117, 0.24), transparent 38%),
+    radial-gradient(circle at 50% 120%, rgba(205, 170, 126, 0.18), transparent 44%),
+    #f4ecde;
+}
+
+html.light .bg-base {
+  background-color: transparent !important;
+}
+
+html.light .glass {
+  background: linear-gradient(145deg, rgba(255, 251, 241, 0.9), rgba(246, 236, 219, 0.8));
+  border: 1px solid rgba(131, 107, 76, 0.22);
+}
+
+html.light .shadow-card {
+  box-shadow: 0 16px 36px rgba(131, 107, 76, 0.18) !important;
+}
+
+html.light .grid-glow {
+  background-image:
+    linear-gradient(rgba(131, 107, 76, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(131, 107, 76, 0.14) 1px, transparent 1px);
+}
+
+html.light .world-map {
+  filter: grayscale(1) contrast(0.85) brightness(1.08);
+}
+
+html.light .text-gradient {
+  background: linear-gradient(90deg, #433121, #7e5f40 48%, #2f241b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.light h1,
+html.light h2,
+html.light h3 {
+  color: #2f241b;
+}
+
+html.light .text-white,
+html.light .text-zinc-100,
+html.light .text-zinc-200 {
+  color: #2f241b !important;
+}
+
+html.light .text-zinc-300,
+html.light .text-zinc-400,
+html.light .text-zinc-500 {
+  color: #644c33 !important;
+}
+
+html.light .bg-white\/5,
+html.light .bg-white\/10,
+html.light .bg-white\/15 {
+  background-color: rgba(120, 94, 64, 0.08) !important;
+}
+
+html.light .bg-black\/30,
+html.light .bg-black\/40,
+html.light .bg-black\/50,
+html.light .bg-black\/60,
+html.light .bg-black\/70,
+html.light .bg-black\/75 {
+  background-color: rgba(250, 241, 229, 0.92) !important;
+}
+
+html.light .border-white\/10,
+html.light .border-white\/15,
+html.light .border-white\/20,
+html.light .border-white\/25,
+html.light .border-white\/30 {
+  border-color: rgba(120, 94, 64, 0.24) !important;
+}
+
+html.light .text-neon {
+  color: #8f6d49 !important;
+}
+
+html.light .nav-link:hover,
+html.light .nav-link:focus-visible {
+  color: #8f6d49 !important;
+}
+
+html.light .border-neon\/40,
+html.light .border-neon\/60,
+html.light .border-neon\/70,
+html.light .border-neon\/80 {
+  border-color: rgba(143, 109, 73, 0.44) !important;
+}
+
+html.light .bg-neon\/10 {
+  background-color: rgba(143, 109, 73, 0.12) !important;
+}
+
+html.light .bg-neon\/20 {
+  background-color: rgba(143, 109, 73, 0.2) !important;
+}
+
+html.light .bg-neon {
+  background-color: #9a7751 !important;
+}
+
+html.light .border-neon {
+  border-color: rgba(143, 109, 73, 0.54) !important;
+}
+
+html.light .shadow-neon,
+html.light .hover\:shadow-neon:hover {
+  box-shadow: 0 0 28px rgba(143, 109, 73, 0.36) !important;
+}
+
+html.light .bg-accent\/15,
+html.light .bg-accent\/25,
+html.light .bg-accent\/35 {
+  background-color: rgba(168, 133, 95, 0.16) !important;
+}
+
+html.light .border-accent\/50,
+html.light .border-accent\/90 {
+  border-color: rgba(153, 118, 80, 0.46) !important;
+}
+
+html.light .from-accent {
+  --tw-gradient-from: rgba(163, 126, 87, 0.95) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(163, 126, 87, 0) var(--tw-gradient-to-position) !important;
+}
+
+html.light .via-cyan-300 {
+  --tw-gradient-via: rgba(146, 112, 76, 0.9) var(--tw-gradient-via-position) !important;
+  --tw-gradient-to: rgba(146, 112, 76, 0) var(--tw-gradient-to-position) !important;
+}
+
+html.light .to-neon {
+  --tw-gradient-to: rgba(128, 96, 63, 0.9) var(--tw-gradient-to-position) !important;
+}
+
+html.light .from-accent\/20 {
+  --tw-gradient-from: rgba(183, 145, 104, 0.24) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(183, 145, 104, 0) var(--tw-gradient-to-position) !important;
+}
+
+html.light .via-accent\/20 {
+  --tw-gradient-via: rgba(173, 136, 97, 0.22) var(--tw-gradient-via-position) !important;
+  --tw-gradient-to: rgba(173, 136, 97, 0) var(--tw-gradient-to-position) !important;
+}
+
+html.light .to-neon\/20 {
+  --tw-gradient-to: rgba(149, 116, 80, 0.2) var(--tw-gradient-to-position) !important;
+}
+
+html.light .from-blue-400\/35,
+html.light .from-emerald-400\/35,
+html.light .from-indigo-400\/35,
+html.light .from-zinc-300\/30 {
+  --tw-gradient-from: rgba(188, 151, 110, 0.3) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(188, 151, 110, 0) var(--tw-gradient-to-position) !important;
+}
+
+html.light .to-cyan-300\/35,
+html.light .to-teal-300\/35,
+html.light .to-blue-300\/35,
+html.light .to-zinc-500\/30 {
+  --tw-gradient-to: rgba(156, 122, 86, 0.26) var(--tw-gradient-to-position) !important;
+}
+
+html.light .section-hover-trigger .ambient-lights::before,
+html.light .section-hover-trigger .ambient-lights::after {
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+html.light .section-hover-trigger .ambient-lights::before {
+  background: rgba(118, 87, 57, 0.34);
+}
+
+html.light .section-hover-trigger .ambient-lights::after {
+  background: rgba(150, 115, 79, 0.28);
+}
+
+html.light .section-hover-trigger:hover .ambient-lights::before,
+html.light .section-hover-trigger:hover .ambient-lights::after {
+  opacity: 0.24;
+}
+
+html.light .section-hover-trigger .light-hover-lights::before {
+  background: rgba(118, 87, 57, 0.34);
+}
+
+html.light .section-hover-trigger .light-hover-lights::after {
+  background: rgba(150, 115, 79, 0.28);
+}
+
+html.light .section-hover-trigger:hover .light-hover-lights::before,
+html.light .section-hover-trigger:hover .light-hover-lights::after {
+  opacity: 0.24;
+}
+
+html.light .journey-item:hover {
+  background: rgba(143, 109, 73, 0.12);
+  box-shadow: 0 0 18px rgba(143, 109, 73, 0.22);
+}
+
+html.light .project-card,
+html.light .certificate-card,
+html.light .resume-card,
+html.light .light-flow-button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+html.light .project-card::after,
+html.light .certificate-card::after,
+html.light .resume-card::after,
+html.light .light-flow-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: linear-gradient(
+    110deg,
+    rgba(110, 82, 56, 0.94) 0%,
+    rgba(132, 99, 69, 0.92) 34%,
+    rgba(153, 118, 82, 0.9) 66%,
+    rgba(110, 82, 56, 0.94) 100%
+  );
+  background-size: 220% 100%;
+  opacity: 0;
+  transition: opacity 420ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html.light .project-card > *,
+html.light .certificate-card > *,
+html.light .resume-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+html.light .project-card:hover::after,
+html.light .certificate-card:hover::after,
+html.light .resume-card:hover::after,
+html.light .light-flow-button:hover::after {
+  opacity: 1;
+}
+
+html.light .flow-ltr:hover::after,
+html.light .light-flow-button:hover::after {
+  animation: beige-flow-ltr 1.8s ease-in-out infinite alternate;
+}
+
+html.light .flow-rtl:hover::after {
+  animation: beige-flow-rtl 1.8s ease-in-out infinite alternate;
+}
+
+html.light .project-card:hover,
+html.light .certificate-card:hover,
+html.light .resume-card:hover,
+html.light .light-flow-button:hover {
+  border-color: rgba(235, 215, 189, 0.36) !important;
+  box-shadow: none !important;
+}
+
+html.light .project-card:hover .text-white,
+html.light .project-card:hover .text-zinc-100,
+html.light .project-card:hover .text-zinc-200,
+html.light .project-card:hover .text-zinc-300,
+html.light .project-card:hover .text-zinc-400,
+html.light .project-card:hover .text-neon,
+html.light .certificate-card:hover .text-white,
+html.light .certificate-card:hover .text-zinc-100,
+html.light .certificate-card:hover .text-zinc-200,
+html.light .certificate-card:hover .text-zinc-300,
+html.light .certificate-card:hover .text-zinc-400,
+html.light .certificate-card:hover .text-neon,
+html.light .resume-card:hover .text-white,
+html.light .resume-card:hover .text-zinc-100,
+html.light .resume-card:hover .text-zinc-200,
+html.light .resume-card:hover .text-zinc-300,
+html.light .resume-card:hover .text-neon,
+html.light .light-flow-button:hover {
+  color: #f9f1e5 !important;
+}
+
+html.light .project-card:hover .bg-white\/5,
+html.light .project-card:hover .bg-white\/10,
+html.light .project-card:hover .bg-black\/40,
+html.light .certificate-card:hover .bg-white\/5,
+html.light .certificate-card:hover .bg-white\/10,
+html.light .resume-card:hover .bg-white\/5,
+html.light .resume-card:hover .bg-white\/10 {
+  background-color: rgba(245, 230, 212, 0.14) !important;
+}
+
+html.light .project-card:hover .border-white\/20,
+html.light .project-card:hover .border-white\/10,
+html.light .certificate-card:hover .border-white\/20,
+html.light .resume-card:hover .border-white\/20 {
+  border-color: rgba(245, 230, 212, 0.32) !important;
+}
+
+html.light .orbit-chip {
+  border-color: rgba(120, 94, 64, 0.26);
+  background: linear-gradient(135deg, rgba(255, 251, 241, 0.95), rgba(240, 224, 199, 0.9));
+  color: #3b2e21;
+}
+
+html.light .orbit-tooltip {
+  background: rgba(255, 248, 237, 0.98);
+  color: #3b2e21;
+  border-color: rgba(120, 94, 64, 0.3);
+  box-shadow: 0 0 24px rgba(180, 145, 102, 0.26);
+}
+
+@media (max-width: 768px) {
+  main {
+    scroll-snap-type: y proximity;
+  }
+}
+
+/* ==========================================================================
+   Zyro mobile app hardening
+   Every rule below is scoped to mobile breakpoints (max-width: 1023px) or
+   touch/coarse pointers only. The desktop layout (>= 1024px) is untouched.
+   ========================================================================== */
+
+/* Smoother free scrolling on phones: section snapping fights long content */
+@media (max-width: 1023px) {
+  main {
+    scroll-snap-type: none;
+  }
+
+  /* Prevent iOS auto-zoom when focusing inputs (font-size >= 16px) */
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1em) !important;
+  }
+
+  /* Kill double-tap zoom delay on controls */
+  button,
+  a,
+  input,
+  textarea,
+  label,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+
+  /* Keep the page from rubber-banding horizontally */
+  body {
+    overscroll-behavior-x: none;
+  }
+}
+
+/* Touch devices: hover-only transforms should never trap taps */
+@media (hover: none) and (pointer: coarse) {
+  .project-card,
+  .certificate-card,
+  .resume-card {
+    transform: none !important;
+  }
+}
+
+/* Small phones: keep section rhythm comfortable without huge gaps */
+@media (max-width: 480px) {
+  .orbit-tooltip {
+    display: none;
+  }
+}

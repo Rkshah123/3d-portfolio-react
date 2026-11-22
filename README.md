@@ -19,11 +19,11 @@ Ultra-premium animated developer portfolio built with:
 - Cinematic hero split layout with typewriter text
 - 3D orbit skill system with tooltip + Wikipedia links
 - Animated experience timeline
-- Premium project cards with 3D tilt and download confirmation modal
+- Premium project cards with 3D tilt and Live Demo / GitHub actions
 - Freelancing service grid with animated counters
 - Certification glow cards with actions
 - Resume preview with ripple download action + modal
-- Animated contact form (floating labels, loader, success state)
+- Animated contact form (floating labels, validation, email-client handoff)
 - Custom cursor and top scroll progress bar
 - SEO-friendly meta tags
 
@@ -55,29 +55,16 @@ src/
 5. Preview production build:
    `npm.cmd run preview`
 
-## Netlify Deployment
+## Vercel Deployment
 
-### Option A: Netlify CLI
+The project is linked to the existing Vercel project
+`shaharukh-khan-premium-portfolio` and deploys from
+`https://github.com/Rkshah123/My-portfolio-` (branch `main`).
 
-1. Install CLI:
-   `npm.cmd install -g netlify-cli`
-2. Login:
-   `netlify login`
-3. Deploy production:
-   `netlify deploy --build --prod`
+1. Push changes to `main`.
+2. Vercel builds with `npm run build` and serves `dist`.
+3. Production URL: `https://shaharukh-khan-premium-portfolio.vercel.app/`
 
-Build command: `npm run build`
-Publish directory: `dist`
+`vercel.json` rewrites all routes to the SPA entry point. No environment
+variables are required.
 
-### Option B: Netlify UI
-
-1. Push this folder to GitHub.
-2. In Netlify, choose **Add new site > Import from Git**.
-3. Build command: `npm run build`
-4. Publish directory: `dist`
-
-`public/_redirects` is already included for React Router:
-
-```text
-/* /index.html 200
-```

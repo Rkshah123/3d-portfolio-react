@@ -1,0 +1,17 @@
+npm run dev
+http://localhost:5173
+
+Deploy on Vercel
+What you need to do
+
+Your website project folder should contain the actual website files, like:
+
+package.json
+package-lock.json
+index.html
+src
+public
+vite.config.js
+tailwind.config.js
+postcss.config.js
+vercel.json
